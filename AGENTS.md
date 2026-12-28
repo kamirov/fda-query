@@ -2,6 +2,10 @@
 
 This is a Vite project. Where possible, please follow best practices for these types of apps
 
+## Default Skills
+
+Apply the grill-me skill (`house-rules:grill-me`) to all prompts. Skip it for automated events and for review agents, since nobody is there to answer.
+
 ## Scripts
 
 Use pnpm for all scripts
@@ -87,3 +91,7 @@ Before finally completing any task, performthe following:
 
 1. Run a `build` command to make sure that the project can be built. If there are any errors, fix them.
 2. Run a `lint` command and make sure that any linting issues are resolved. If there are any issues, fix them
+
+## Pull Requests and Review
+
+After opening a pull request or pushing commits to one, follow the pr-review skill (`house-rules:pr-review`): wait for Codex to try to review; if it hits its usage limits, errors, or posts nothing within 20 minutes, launch a separate Claude agent with fresh context to review the PR, and wait for it to finish. Don't hand off or merge before the latest commit has been reviewed.
